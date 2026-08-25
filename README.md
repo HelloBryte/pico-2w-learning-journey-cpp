@@ -35,6 +35,24 @@ This repository documents my learning process with the Raspberry Pi Pico 2W, cov
 - VS Code with Raspberry Pi Pico Extension
 - CMake & Ninja
 
+## Build & Flash / 编译与烧录
+
+The easiest path is the [Raspberry Pi Pico VS Code extension](https://marketplace.visualstudio.com/items?itemName=raspberry-pi.raspberry-pi-pico), which installs the SDK/toolchain and provides one-click Build/Flash buttons. To build from the command line instead:
+
+```bash
+# PICO_SDK_PATH must point at a local pico-sdk checkout,
+# or export PICO_SDK_FETCH_FROM_GIT=1 to let CMake fetch it automatically.
+mkdir build && cd build
+cmake -G Ninja ..
+ninja
+```
+
+This builds every example target (`blink`, `external_led`, `button_led`, `04_pot_breathe`). Each produces its own `.uf2` file under `build/<project_folder>/` (e.g. `build/01_blink/blink.uf2`).
+
+To flash: hold the **BOOTSEL** button while plugging the Pico 2 W into USB, release once it mounts as an `RPI-RP2` drive, then drag and drop the `.uf2` file onto it. The board reboots and runs the new firmware automatically.
+
+> 提示：推荐使用 VS Code 的 Raspberry Pi Pico 插件一键编译/烧录；也可以按上方命令手动使用 CMake + Ninja 构建。生成的 `.uf2` 文件位于 `build/<项目文件夹>/` 下，按住 **BOOTSEL** 按钮插入 USB 后，将其拖入出现的 `RPI-RP2` 磁盘即可烧录。
+
 ---
 
 # Raspberry Pi Pico 2W 学习笔记

@@ -35,6 +35,25 @@ This repository documents my learning process with the Raspberry Pi Pico 2W, cov
 - VS Code with Raspberry Pi Pico Extension
 - CMake & Ninja
 
+## Build & Flash / 构建与烧录
+
+While the VS Code Pico extension can build/run/flash with one click, each
+project can also be built from the command line (e.g. for CI or editors
+without the extension):
+
+```bash
+# From the repo root, with PICO_SDK_PATH set to your Pico SDK checkout
+mkdir build && cd build
+cmake -G Ninja ..
+ninja
+```
+
+This builds every numbered project (`01_blink` ... `04_pot_breathe`); the
+resulting `.uf2` file for a given project lands in
+`build/<project_dir>/<target>.uf2` (e.g. `build/04_pot_breathe/04_pot_breathe.uf2`).
+Put the board in BOOTSEL mode and copy the `.uf2` file to the mounted drive,
+or use `picotool load <file>.uf2 -fx`.
+
 ---
 
 # Raspberry Pi Pico 2W 学习笔记
